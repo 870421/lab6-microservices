@@ -1,0 +1,27 @@
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # Eureka Server doesn't register with itself.
+    # In a production setup with multiple Eureka servers (peer-to-peer),
+    # you'd set this to true so servers can discover each other.
+    register-with-eureka: false
+    # Eureka Server doesn't fetch registry from other servers.
+    # In a multi-server setup, this would be true to enable peer replication.
+    fetch-registry: false
+  server:
+    # Self-preservation is on (the default): when fewer heartbeats arrive
+    # than expected, Eureka stops expiring instances. Tasks 5 and 6 are about it.
+    # How often Eureka checks for expired instances (in milliseconds).
+    # Default is 60 seconds. 1 second makes evictions visible quickly.
+    eviction-interval-timer-in-ms: 1000
+
+logging:
+  level:
+    # Reduces Eureka's verbose logging for cleaner demo output.
+    # In production, you might want INFO level to monitor service registrations.
+    com.netflix.eureka: OFF
+    com.netflix.discovery: OFF
