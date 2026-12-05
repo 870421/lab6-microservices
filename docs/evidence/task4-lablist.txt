@@ -1,0 +1,7 @@
+$ ./gradlew labList
+INSTANCE         PORT    PID      PROCESS  IN EUREKA
+discovery-8761   8761    18304    alive    -
+config-8762      8762    2040     alive    yes
+accounts-3333    3333    26348    alive    yes
+web-4444         4444    3900     alive    yes
+accounts-2222    2222    17648    alive    no

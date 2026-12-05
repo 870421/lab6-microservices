@@ -1,0 +1,54 @@
+== before crash 19:46:44
+ Uptime 00:04 Lease expiration enabled false Renews threshold 8 Renews (last min) 7
+$ ./gradlew labKill -Pinstance=accounts-3333
+Killed accounts-3333. It stays in the list as dead until labDown.
+crash at 19:46:53
+== +1 min 19:48:01
+ Uptime 00:05 Lease expiration enabled false Renews threshold 8 Renews (last min) 7
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=31 fail=23
+== +2 min 19:49:03
+ Uptime 00:06 Lease expiration enabled false Renews threshold 8 Renews (last min) 6
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=51 fail=44
+== +3 min 19:50:06
+ Uptime 00:07 Lease expiration enabled false Renews threshold 8 Renews (last min) 6
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=71 fail=64
+== +4 min 19:51:08
+ Uptime 00:08 Lease expiration enabled false Renews threshold 8 Renews (last min) 6
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=91 fail=86
+== +5 min 19:52:10
+ Uptime 00:09 Lease expiration enabled false Renews threshold 8 Renews (last min) 6
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=111 fail=106
+== +6 min 19:53:12
+ Uptime 00:10 Lease expiration enabled false Renews threshold 8 Renews (last min) 6
+  RED LINE: EMERGENCY shown
+accounts-3333    3333    26348    dead     yes
+accounts-2222    2222    17648    alive    yes
+probe so far: 200=131 fail=127
+== operation: restart accounts on 3333, issued at 19:53:21
+$ ./gradlew labStart -Pservice=accounts -Pport=3333
+Starting accounts-3333 (pid 28148) ..........up on http://localhost:3333
+labStart returned at 19:53:35
+== after recovery 19:55:17
+ Uptime 00:13 Lease expiration enabled false Renews threshold 8 Renews (last min) 7
+  RED LINE: EMERGENCY shown
+INSTANCE         PORT    PID      PROCESS  IN EUREKA
+discovery-8761   8761    18304    alive    -
+config-8762      8762    2040     alive    yes
+web-4444         4444    3900     alive    yes
+accounts-2222    2222    17648    alive    yes
+accounts-3333    3333    28148    alive    yes

@@ -1,0 +1,3 @@
+$ grep "registration status" .lab/logs/accounts-3333.log .lab/logs/web-4444.log
+.lab/logs/accounts-3333.log:2026-12-05T19:42:28.808+01:00  INFO 26348 --- [accounts-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNTS-SERVICE/DESKTOP-97OAIA3.mshome.net:accounts-service:3333 - registration status: 204
+.lab/logs/web-4444.log:2026-12-05T19:42:32.666+01:00  INFO 3900 --- [web-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_WEB-SERVICE/DESKTOP-97OAIA3.mshome.net:web-service:4444 - registration status: 204

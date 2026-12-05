@@ -1,0 +1,9 @@
+19:45:14
+        Uptime
+        00:02
+        Lease expiration enabled
+        false
+        Renews threshold
+        6
+        Renews (last min)
+        6
