@@ -2,7 +2,10 @@
 
 ## What I predicted
 
-[Written before Task 5: after you crash the 3333 instance, will Eureka remove it, and when? How many requests through `web` will fail, and for how long?]
+- With two `accounts` instances there are four registered clients (config, web, accounts-3333, accounts-2222). The threshold is `int((4 + 1) × 2 × 0.85) = int(8.5) = 8`. With everything healthy they send `4 × 2 = 8` heartbeats a minute, and 8 is not greater than 8, so lease expiration is **already disabled** before the crash.
+- After the crash only three clients renew: `3 × 2 = 6` per minute, which is still not greater than 8. The threshold does not go down, because the dead instance is still registered.
+- **Prediction: Eureka will never remove accounts-3333** while the system stays like this, not after 90 seconds and not after five minutes. The red EMERGENCY line will appear once Eureka has been up for five minutes.
+- `web` round-robins over two instances, one of them dead, so **about one request in two will fail** (an error page after a connection refused, which should be fast because nothing listens on 3333). The failures will go on indefinitely, until someone takes an operation (Task 6).
 
 ## What I observed
 
